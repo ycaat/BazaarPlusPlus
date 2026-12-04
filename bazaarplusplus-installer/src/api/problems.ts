@@ -11,6 +11,7 @@ const semanticProblemCodes: Record<SemanticProblem['code'], true> = {
   install_action_failed: true,
   install_partial_failure: true,
   install_blocked_by_game: true,
+  uninstall_blocked_by_game: true,
   reset_blocked_by_game: true,
   bepinex_reset_blocked_by_game: true,
   legacy_delete_blocked_by_game: true,

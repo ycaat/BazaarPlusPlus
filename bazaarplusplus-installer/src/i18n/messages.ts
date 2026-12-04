@@ -140,6 +140,8 @@ const zh = {
     '检测到未知的安装警告，请重新检测；若持续出现，请查看诊断信息。',
   installBlockedByGame:
     'The Bazaar 仍在运行，或无法确认游戏已退出。请先退出游戏，再安装 BazaarPlusPlus。',
+  uninstallBlockedByGame:
+    'The Bazaar 仍在运行，或无法确认游戏已退出。请先退出游戏，再卸载 BazaarPlusPlus。',
   legacyDeleteBlockedByGame:
     'The Bazaar 仍在运行，或无法确认游戏已退出。请先退出游戏，再删除旧数据文件夹。',
   installProblemDetectionFailed: '检测安装状态失败，请重试。',
@@ -484,6 +486,8 @@ const zh = {
   applicationVersionHeading: '应用版本',
   developmentBuild: '开发版',
   stableBuild: '正式版',
+  protonPrototype: '社区 Proton 原型',
+  protonLaunchOptions: 'Steam 启动选项',
   maintenanceToolsHeading: '高级操作',
   maintenanceToolsHint: '卸载插件、重置 BepInEx 或删除本地数据',
   maintenanceResetDataDescription: '删除本地数据库、截图与回放',
@@ -639,6 +643,8 @@ const en: Record<MessageKey, string> = {
     'An unknown installation warning was detected. Re-detect; if it persists, check the diagnostics.',
   installBlockedByGame:
     'The Bazaar is still running, or the installer could not confirm that it has closed. Quit the game before installing BazaarPlusPlus.',
+  uninstallBlockedByGame:
+    'The Bazaar is still running, or the installer could not confirm that it has closed. Quit the game before uninstalling BazaarPlusPlus.',
   legacyDeleteBlockedByGame:
     'The Bazaar is still running, or the installer could not confirm that it has closed. Quit the game before deleting the legacy data folder.',
   installProblemDetectionFailed:
@@ -1023,6 +1029,8 @@ const en: Record<MessageKey, string> = {
   applicationVersionHeading: 'App version',
   developmentBuild: 'Development',
   stableBuild: 'Stable',
+  protonPrototype: 'Community Proton prototype',
+  protonLaunchOptions: 'Steam launch options',
   maintenanceToolsHeading: 'Advanced',
   maintenanceToolsHint: 'Uninstall, reset BepInEx, or delete local data',
   maintenanceResetDataDescription:

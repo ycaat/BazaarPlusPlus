@@ -20,6 +20,7 @@ pub enum SemanticProblemCode {
     InstallActionFailed,
     InstallPartialFailure,
     InstallBlockedByGame,
+    UninstallBlockedByGame,
     ResetBlockedByGame,
     BepinexResetBlockedByGame,
     LegacyDeleteBlockedByGame,
