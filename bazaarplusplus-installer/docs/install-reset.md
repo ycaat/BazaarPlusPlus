@@ -20,7 +20,7 @@ For macOS Steam installations, `plan_install` keeps Steam running when detected 
 
 ## Running-Game Refusal
 
-`ensure_game_stopped` in `src-tauri/src/services/game_process.rs` is the fail-closed check before install, uninstall, Reset, BepInEx reset, and Legacy Root deletion. It refuses while the game runs or process inspection fails. Each `GameStoppedOperation` reports its own semantic problem code and attaches the cause of an inspection failure. `SystemGameProcessProbe` matches the selected installation's `TheBazaar.exe` on Windows, its bundle executable or trampoline `.orig` on macOS, and its mapped `TheBazaar.exe` under Proton on Linux.
+`ensure_game_stopped` in `src-tauri/src/services/game_process.rs` is the fail-closed check before install, Reset, BepInEx reset, Legacy Root deletion, and uninstall on Linux. It refuses while the game runs or process inspection fails. Each `GameStoppedOperation` reports its own semantic problem code and attaches the cause of an inspection failure. `SystemGameProcessProbe` matches the selected installation's `TheBazaar.exe` on Windows, its bundle executable or trampoline `.orig` on macOS, and its mapped `TheBazaar.exe` under Proton on Linux.
 
 ## Data Maintenance Lock
 
@@ -36,7 +36,7 @@ If macOS reports “Operation not permitted” while writing inside the game bun
 
 ### Steam Proton on Linux
 
-The prototype targets x86-64 Fedora with RPM Steam. The installer resolves the Steam library using `candidate_steam_paths` and `get_game_path_from_vdf` in `src-tauri/src/services/detect/steam.rs`. It installs the Windows Payload and opens the game's Steam entry. In the game's Steam properties, add the DLL override shown on the Install page, preserving any existing settings and a single `%command%`. Steam owns this setting across install, repair, and uninstall.
+See the [Fedora installation guide](../../README.md#安装) for the application menu entry and initial Steam setup. The installer resolves the Steam library using `candidate_steam_paths` and `get_game_path_from_vdf` in `src-tauri/src/services/detect/steam.rs`, then installs the Windows Payload. Steam owns the launch options across install, repair, and uninstall.
 
 ## macOS Trampoline Invariant
 

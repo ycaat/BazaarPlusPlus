@@ -162,11 +162,13 @@ pub async fn run_uninstall(
     run_blocking(
         |error| install_action_problem("uninstall", error),
         move || {
-            crate::services::game_process::ensure_game_stopped(
-                Path::new(&game_path),
-                crate::services::game_process::GameStoppedOperation::Uninstall,
-            )
-            .map_err(|refusal| install_action_problem("uninstall", refusal))?;
+            if cfg!(target_os = "linux") {
+                crate::services::game_process::ensure_game_stopped(
+                    Path::new(&game_path),
+                    crate::services::game_process::GameStoppedOperation::Uninstall,
+                )
+                .map_err(|refusal| install_action_problem("uninstall", refusal))?;
+            }
             let steam_path = app
                 .state::<InstallerContextState>()
                 .get_or_initialize(&app)

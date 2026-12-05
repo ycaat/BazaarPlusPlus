@@ -1,86 +1,41 @@
-<div align="center">
+# BazaarPlusPlus · Fedora / Steam Proton
 
-<img src="bazaarplusplus-installer/src-tauri/icons/icon.png" alt="BazaarPlusPlus" width="128" height="128" />
+[English](README_en.md) · [上游 BazaarPlusPlus](https://github.com/BazaarPlusPlus/BazaarPlusPlus) · [社区 Releases](https://github.com/yceachan/BazaarPlusPlus/releases)
 
-# BazaarPlusPlus
+![版本](https://img.shields.io/badge/version-6.5.1-6dd9a0?style=flat-square)
 
-**因热爱而生** · 为 [《The Bazaar》](https://www.playthebazaar.com) 打造的游戏内模组：Windows、macOS 与 Android
+本项目是对BazaarPlusPlus的社区fork，旨在完善。模组功能、在线服务和[数据上传规则](https://github.com/BazaarPlusPlus/BazaarPlusPlus#功能)沿用上游。
 
-[English](README_en.md) · [官网](https://bazaarplusplus.com) · [下载](https://bazaarplusplus.com/download) · [使用教程](https://bazaarplusplus.com/tutorial) · [Release Notes](https://github.com/BazaarPlusPlus/BazaarPlusPlus/releases) · [Ko-fi](https://ko-fi.com/cauyxy)
+## 适配
 
-[![Version](https://img.shields.io/badge/version-6.6.0-6dd9a0?style=flat-square)](https://bazaarplusplus.com)
-[![License](https://img.shields.io/badge/license-MIT-e8c87a?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Android-c1875a?style=flat-square)](https://bazaarplusplus.com/download)
+这个模组的 Linux 适配分两层：**安装器在 Fedora 上原生运行，游戏和游戏内模组一起在 Steam Proton 里运行。**
 
-</div>
+1. **Fedora 安装器。** RPM 安装的是原生 Tauri 启动器，带系统应用菜单入口。它识别 Steam 游戏库，把上游 Windows 版的 BepInEx、BPP 插件和依赖装进游戏目录。启动器里的「启动游戏」也会打开同一个 Steam 游戏条目。 [安装说明](#安装)
+2. **Proton 加载模组。** 在 Steam 里给《The Bazaar》设置一次 `WINEDLLOVERRIDES="winhttp.dll=n,b" %command%`，让 Proton 优先加载 BepInEx 提供的 `winhttp.dll`，再由 BepInEx 加载 BPP。此后可以直接从 Steam 库启动游戏。游戏内继续使用上游的 Windows 插件和在线服务。
+3. **随上游更新。** 社区 fork 跟随上游 `master`。打 RPM 前，先核对官方 Windows 发布版本、安装包 SHA‑256 和当前 Steam 游戏程序集摘要。匹配后再提取 Payload、打包并在 Fedora 验收。日常维护主要集中在安装、Steam 启动和 Proton 兼容性，录像这类依赖 Windows API 的功能要单独实测。
 
----
+## 安装
 
-BazaarPlusPlus 不改变游戏平衡，只做信息增强与记录：卡牌图鉴、十胜阵容推荐、对局历史与战斗回放、附魔 / 升级预览、战斗状态栏等。
+1. 从社区 Releases 获取 RPM，用 `sudo dnf install ./文件名.rpm` 安装。
+2. 退出游戏，在系统应用菜单搜索 `bpp`，打开 **BazaarPlusPlus Proton**。确认 Steam 游戏目录后点击「安装」。
+3. 在 Steam 库打开《The Bazaar》的「属性 → 通用 → 启动选项」，加入下面一行。已有参数时合并设置，保留一处 `%command%`。
 
-> [!NOTE]
-> 项目代码主要由 [Codex](https://openai.com/codex) 主导，并由 [Claude Code](https://claude.com/product/claude-code) 协作完成。
+   ```text
+   WINEDLLOVERRIDES="winhttp.dll=n,b" %command%
+   ```
 
-## 下载与安装
+设置完成后，可以从 Steam 库或安装器启动游戏。主菜单出现「卡牌图鉴」即表示模组已加载。
 
-到 [下载页](https://bazaarplusplus.com/download) 获取对应平台的安装包，详细步骤见 [使用教程](https://bazaarplusplus.com/tutorial)。
+4. 也可以通过启动器直接打开游戏
 
-- **Windows / macOS**：关闭游戏后运行安装器，再启动一次游戏；主菜单出现「卡牌图鉴」按钮即安装成功。安装器同时负责修复、卸载和更新。
-- **Android（实验版）**：先安装官方版 The Bazaar，再安装 BazaarPlusPlus 的 APK（arm64，Android 11+），从 BazaarPlusPlus 启动游戏。问题反馈：QQ 群 1083470305。
-- **Linux / Fedora（非官方社区版）**：社区维护的 RPM，见 [yceachan/BazaarPlusPlus](https://github.com/yceachan/BazaarPlusPlus/releases)。非官方发布，问题请到该 fork 的 Issues 反馈。
+## 维护
 
-## 功能
+本分支跟随上游 `master`。Maintainer承诺长期维护bpp的rpm适配，通过Dot定时汇总上游提交、桌面发布和 Steam 游戏适配状态，上游 Windows 或 macOS 发布新版时跟进适配。新的 Windows Payload 与当前 Steam 游戏版本匹配后，验收并发布 Fedora RPM。
 
-桌面版包括 Windows 和 macOS。✅ 支持　◐ 部分支持　— 不支持
+[开发与验收](docs/development.md#fedora--steam-proton) · [RPM 打包与发布](bazaarplusplus-installer/docs/release.md#proton-prototype-rpm)
 
-| 功能                   | 桌面版 |          Android           |
-| ---------------------- | :----: | :------------------------: |
-| 卡牌图鉴与十胜阵容推荐 |   ✅   |             ✅             |
-| 对局历史、收藏与笔记   |   ✅   |             ✅             |
-| 战斗回放与幽灵对战     |   ✅   |             ✅             |
-| 战斗状态栏与速度控制   |   ✅   |             ✅             |
-| 附魔、升级与详细预览   |   ✅   |     ◐ 操作与内容有差异     |
-| 游戏内语音字幕         |   ✅   |             ✅             |
-| 回放录像               |   ✅   |             —              |
-| 终局自动截图           |   ✅   | ◐ 仅在开启 BazaarDB 上传时 |
-| OBS 直播叠层           |   ✅   |             —              |
+欢迎提交 DEB 等其他打包格式的 PR。贡献请遵循《The Bazaar》的 [Mod Policy](https://www.playthebazaar.com/mod-policy)。
 
-各平台会在不处于对局时后台上传对局与回放数据，用于幽灵对战和官网的[英雄统计](https://bazaarplusplus.com/heroes)；官网另提供[游戏图鉴](https://bazaarplusplus.com/codex)。去掉账号和昵称后的对战数据可能会保存更久，用于分析和研究。若玩家绑定了 BPP 账号，可以在官网查看自己最近 8 天上传的排位局、遭遇选择复盘，并按需创建有效期 30 天的公开复盘分享链接；对局本身即上述上传数据，不另外保存，到期一起删除，而累计获得的称号与成就永久保留。完整功能与平台差异见[使用教程](https://bazaarplusplus.com/tutorial)。
+## 许可证
 
-## 开发
-
-| 目录                        | 内容                                                               |
-| --------------------------- | ------------------------------------------------------------------ |
-| `bazaarplusplus-mod/`       | 游戏内模组：共享 Core、桌面 BepInEx Host、Android MelonLoader Host |
-| `bazaarplusplus-installer/` | 桌面安装器（Tauri 2 + React）                                      |
-| `bazaarplusplus-android/`   | Android App：启动官方游戏并加载模组                                |
-| `bazaarplusplus-server/`    | Cloudflare Worker：Bundle 上传、Ghost 发现与 BazaarDB 投递         |
-| `bazaarplusplus-bot/`       | QQ 群命令、账号绑定与战绩图片                                      |
-| `bazaarplusplus-analyzer/`  | 把 Bundle 汇总成英雄与阵容快照                                     |
-| `bazaarplusplus-ui-docs/`   | [组件文档](https://ui.bazaarplusplus.com)                          |
-| `bazaarplusplus-site/`      | bazaarplusplus.com                                                 |
-| `packages/ui/`              | 独立 React 19 + Tailwind 4 UI Kit（`@bazaarplusplus/ui`）          |
-| `packages/runs/`            | 共享对局消息流与决策投影内部包（`@bpp/runs`）                      |
-| `design/`                   | 跨端设计 token、品牌标志与规范                                     |
-| `VERSION`、`release/`       | 产品版本与发布流程                                                 |
-
-```bash
-just setup    # 本地配置、锁定依赖、Git hooks
-just doctor   # 列出本机还缺什么
-just          # 按项目分组列出全部命令
-```
-
-工具链、游戏程序集和 Android 冒烟见 [开发命令](docs/development.md)，发版见 [产品发布](docs/release.md)，跨项目约定见 [`AGENTS.md`](AGENTS.md)。各项目目录下也有自己的 `README.md`。
-
-> [!IMPORTANT]
-> 基于本项目进行二次开发时，请遵循《The Bazaar》官方 [Mod Policy](https://www.playthebazaar.com/mod-policy)。
-
-## 致谢
-
-灵感来源 [BazaarHelper](https://github.com/Duangi/BazaarHelper)、[BazaarPlannerMod](https://github.com/oceanseth/BazaarPlannerMod)；数据来源 [bazaardb.gg](https://bazaardb.gg)；运行依赖 [BepInEx](https://github.com/BepInEx/BepInEx)、[MelonLoader](https://github.com/LavaGang/MelonLoader)、[Harmony](https://github.com/pardeike/Harmony)、[Tauri](https://tauri.app)、[FFmpeg](https://ffmpeg.org) 等。
-
-感谢所有[支持者](https://bazaarplusplus.com/support)。如果愿意支持项目持续维护，可以前往 [Ko-fi](https://ko-fi.com/cauyxy)。
-
-## License
-
-[MIT License](LICENSE)
+[MIT](LICENSE)
